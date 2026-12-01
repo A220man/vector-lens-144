@@ -1,8 +1,18 @@
 # Changelog
 
+## 1.3.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Added
+- design-inspector SKILL.md body: purpose, when-to-use, inputs, procedure, JSON
+  output shape, and limitations.
+- Reconciled feature-plan.json: add-design-inspector-skill marked done with
+  implementation and test paths.
 
 ## 1.1.0 — work-in-progress checkpoint
 
