@@ -33,3 +33,13 @@ if __name__ == "__main__":
     test_skill_name_uses_hyphen()
     test_no_colon_in_skill_directory()
     print("\nAll tests passed!")
+
+
+def test_skill_version_format():
+    """Skill version should follow semantic versioning format X.Y.Z."""
+    content = SKILL_MD.read_text()
+    version_match = re.search(r'^version:\s*"?(\d+\.\d+\.\d+)"?$', content, re.MULTILINE)
+    assert version_match, "SKILL.md must contain a 'version:' line with semantic version"
+    skill_version = version_match.group(1)
+    assert re.match(r'^\d+\.\d+\.\d+$', skill_version), f"Version must match X.Y.Z format, got: {skill_version!r}"
+    print(f"PASS: Skill version is valid: {skill_version}")
