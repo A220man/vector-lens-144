@@ -1,6 +1,26 @@
 # Changelog
 
+## 1.5.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.4.0 — work-in-progress checkpoint
+## 1.5.0 — work-in-progress checkpoint
+
+### Added
+- skills/design-inspector/skill.py: Python module implementing the design-inspector skill procedure with `inspect_design()`, `_empty_design_summary()`, `_resolve_screens()`, `_merge_screen_values()`, and `_build_output()` functions.
+- tests/design_inspector_skill_test.py: Targeted tests validating the skill module:
+  - ValueError on empty project_id
+  - Empty design summary return when no screens found
+  - Expected structure of empty design summary
+  - Returns dict from inspect_design()
+
+### Changed
+- PLAN.md: Updated roadmap with new feature tracking
+- feature-plan.json: Added design-inspector-skill-python feature entry
+
+### Fixed
+- Enhanced design-inspector skill with runnable Python implementation beyond just SKILL.md documentation.
 
 Partial code published for continued development. Known issues: STATUS.md.
 
