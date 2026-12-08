@@ -28,3 +28,16 @@ Implementation: `skills/design-inspector/SKILL.md created with name: design-insp
 
 Tests: `tests/design_inspector_test.py`
 
+### design-inspector-skill-python — Implement design-inspector skill Python module
+
+Status: in_progress
+
+Acceptance:
+- skills/design-inspector/skill.py created with core procedure functions
+- tests/design_inspector_skill_test.py created and passing
+- Module provides inspect_design(), _empty_design_summary(), _resolve_screens(), _merge_screen_values(), _build_output() functions
+
+Implementation: `skills/design-inspector/skill.py created with core procedure functions`, `tests/design_inspector_skill_test.py created and passing`
+
+Tests: `tests/design_inspector_skill_test.py`
+

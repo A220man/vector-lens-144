@@ -28,6 +28,23 @@
       "tests": [
         "tests/design_inspector_test.py"
       ]
+    },
+    {
+      "id": "design-inspector-skill-python",
+      "title": "Implement design-inspector skill Python module",
+      "status": "in_progress",
+      "acceptance": [
+        "skills/design-inspector/skill.py created with core procedure functions",
+        "tests/design_inspector_skill_test.py created and passing",
+        "Module provides inspect_design(), _empty_design_summary(), _resolve_screens(), _merge_screen_values(), _build_output() functions"
+      ],
+      "implementation": [
+        "skills/design-inspector/skill.py created with core procedure functions",
+        "tests/design_inspector_skill_test.py created and passing"
+      ],
+      "tests": [
+        "tests/design_inspector_skill_test.py"
+      ]
     }
   ]
 }
