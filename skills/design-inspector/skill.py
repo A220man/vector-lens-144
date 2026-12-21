@@ -8,6 +8,7 @@ See skills/design-inspector/SKILL.md for the full specification.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from typing import Any
 
 
@@ -78,11 +79,93 @@ def _empty_design_summary() -> dict[str, Any]:
 
 def _merge_screen_values(screens: list[dict[str, Any]]) -> dict[str, Any]:
     """Merge per-screen values, keeping most frequent when screens disagree."""
-    # TODO: Implement frequency-based merging when multiple screens exist
-    # For now, return the first screen's values
     if not screens:
         return _empty_design_summary()
-    return screens[0]
+
+    # Collect all values per key across screens
+    # Keys we track: colors, fonts, typography, spacing, radii, components
+    merged: dict[str, Any] = {}
+
+    # Helper: get nested value using dot notation
+    def get_nested(d: dict, key_path: str) -> Any:
+        keys = key_path.split(".")
+        val = d
+        for k in keys:
+            if isinstance(val, dict) and k in val:
+                val = val[k]
+            else:
+                return None
+        return val
+
+    # Helper: set nested value
+    def set_nested(d: dict, key_path: str, value: Any) -> None:
+        keys = key_path.split(".")
+        *prefix, last = keys
+        d_ = d
+        for k in prefix:
+            if k not in d_:
+                d_[k] = {}
+            d_ = d_[k]
+        d_[last] = value
+
+    # Collect values per key from all screens
+    # Define the flat key paths we track
+    key_paths = [
+        "colors.primary",
+        "colors.background",
+        "colors.text",
+        "fonts.0.family",
+        "fonts.0.role",
+        "typography.h1",
+        "typography.body",
+        "spacing.baseUnit",
+        "radii.0",
+        "components.buttonPrimary.background",
+        "components.buttonPrimary.textColor",
+    ]
+
+    # Gather values for each key path
+    value_lists: dict[str, list[Any]] = {k: [] for k in key_paths}
+    for screen in screens:
+        for k in key_paths:
+            v = get_nested(screen, k)
+            if v is not None:
+                value_lists[k].append(v)
+
+    # For each key, pick the most frequent value (mode)
+    for k in key_paths:
+        vals = value_lists[k]
+        if vals:
+            # Use Counter to find most common; tiebreak by first-seen order
+            counter = Counter(vals)
+            most_common = counter.most_common(1)[0][0]
+            set_nested(merged, k, most_common)
+
+    # Always include project_id and screens count
+    if screens:
+        merged["project_id"] = screens[0].get("project_id", "")
+        merged["screens"] = len(screens)
+    else:
+        merged["project_id"] = ""
+        merged["screens"] = 0
+
+    # Ensure all expected top-level keys exist
+    for key in ["project_id", "screens", "colors", "fonts", "typography", "spacing", "radii", "components"]:
+        if key not in merged:
+            if key == "colors":
+                merged[key] = {"primary": "", "background": "", "text": ""}
+            elif key == "fonts":
+                merged[key] = []
+            elif key == "typography":
+                merged[key] = {"h1": "0px", "body": "0px"}
+            elif key == "spacing":
+                merged[key] = {"baseUnit": 0}
+            elif key == "radii":
+                merged[key] = []
+            elif key == "components":
+                merged[key] = {"buttonPrimary": {"background": "", "textColor": ""}}
+
+    return merged
 
 
 def _build_output(metadata: dict[str, Any], format: str) -> dict[str, Any]:
